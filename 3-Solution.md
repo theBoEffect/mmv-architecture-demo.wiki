@@ -1,5 +1,7 @@
 # Approach
 
+## System Ontology
+
 ## Serverless Approach
 
 ## General Architecture
