@@ -26,7 +26,7 @@ The following factors are to be considered in the move from services to function
 * Functions can be tricky to debug locally, it would be preferred if the new service architecture accounted for this problem
 * In the existing docker based solution, routing is internally managed through service middleware but the container orchestration layer maps DNS specific http requests to the service. Something similar will need to be defined.
 
-////// picture of from -> to
+![](https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/WrappedService.png)
 
 ### Differences to consider in this approach
 
