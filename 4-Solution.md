@@ -13,3 +13,5 @@
 ## Limitations
 
 ## Alternatives
+
+[next](https://github.com/theBoEffect/mmv-architecture-demo/wiki/5-Effort)

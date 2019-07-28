@@ -20,3 +20,5 @@ The market opportunity defined from these realizations was that of a Postcard Ac
 ## Constraints
 
 ## Assumptions
+
+[next](https://github.com/theBoEffect/mmv-architecture-demo/wiki/3-Quality)
