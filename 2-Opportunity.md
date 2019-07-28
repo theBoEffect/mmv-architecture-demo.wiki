@@ -32,5 +32,6 @@ The market opportunity defined from these realizations was that of a Postcard Ac
 ## Assumptions
 
 * It is assumed the business case for this project is valid - this sketch is not verifying the value opportunity presented
+* It is assumed that the services in both Google Cloud and AWS are available and will be referenced through out
 
 [next](https://github.com/theBoEffect/mmv-architecture-demo/wiki/3-Quality)
