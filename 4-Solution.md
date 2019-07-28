@@ -81,14 +81,5 @@ The point of this architecture is that the Controller, Business and Data Access 
 
 These make the proposed transitional architecture much simpler. I have written an article explaining the process here: [Porting Node Express K8 Services to Lambda with Serverless](https://medium.com/unitedeffects/porting-node-express-k8-service-to-lambda-with-serverless-a-few-extra-lessons-learned-a9dded3e6d11)
 
-## Physical Architecture
 
-## Data Analytics
-
-## Transition Strategy
-
-## Limitations
-
-## Alternatives
-
-[next](https://github.com/theBoEffect/mmv-architecture-demo/wiki/5-Effort)
+[next](https://github.com/theBoEffect/mmv-architecture-demo/wiki/5-Solution)
