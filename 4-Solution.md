@@ -28,6 +28,42 @@ The following factors are to be considered in the move from services to function
 
 ![](https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/WrappedService.png)
 
+### Gateway
+
+In this pattern, the gateway is simply a proxy that routes all traffic to the function where it will then be routed internally as necessary.
+
+### Function Wrapper
+
+The Function wrapper is the actual cloud function spinning up the service within to map a request. In this case, Lambda.
+
+### Event Handler
+
+The Event Handler is a piece of code that encapsulates the service and maps the cloud function event to a request and the service response to a gateway compatible response. It would be possible to write this as a library; however, a well maintained open source version already exists for the AWS environment specific to the node.js stack: [Serverless-http](https://github.com/dougmoscrop/serverless-http).
+
+### API + JSON-Schema Validator
+
+The API should be completed prior to coding using a standardized approach. OpenAPI (swagger) is recommended. The benefit of a Swagger first approach is that development teams and partners waiting to integrate with the service can get started prior to the service being released. Additionally, OpenAPI is a subset of JSON Schema which means JSON Schema validators can be used to check incoming requests for compliance to the defined API. This further ensures that consuming partners are not surprised by new API integrations and allows the developing team to manage version changes within their code.
+
+It should be noted that there is an entire subsection of discussion here around versioning and breaking changes specific to an API. To keep things brief, this approach advocates that APIs have semantic versioning and never break within a single version. To whatever degree possible, the best approach is when an API can be treated as immutable in terms of its contract until a new version is released.
+
+Here is an example of an API specification in OpenAPI 3: [QA Env: Registr Service](https://registryqa.mailmyvoice.com/swagger/)
+
+Another benefit of the OpenAPI standard is that there are a great many options available to auto-generate documentation. Here is an example of the same service using ReDoc: [QA Env: Registry Generated Doc](https://registryqa.mailmyvoice.com/api/)
+
+### Middleware + Router
+
+By containing a middleware layer within this function, we gain the benefits of having a traditional service despite launching it as a function. Specifically that means:
+
+* Easier to debug locally during development
+* Easier to include in a traditional CI pipeline because function specific infrastructure is not required to run the tests
+* Easier to manage the domain of the service as all components are in a single project and accessible through a single code path - admittedly, pure function projects can also be structured in a similar way, but without the other benefits listed
+* This approach allows for available middleware plugins such as authorization, validation, role based access, and others to be utilized very simply as though it were any other service
+* This architecture allows the service to fallback to a tradtiional runtime approach if there is a problem with the functional infrastructure or if the cost benefit of going pure serverless swings the other way (would require a huge increase in requests): future proofing.
+
+### Controller, Business Layer, and DAL
+
+The point of this architecture is that the Controller, Business and Data Access layers are all constructed and maintained as they would be in any other service. They can now be unit tested and mock integration tested using the same strategy used for server/container based solutions.
+
 ### Differences to consider in this approach
 
 * As a Lambda function your service will not need to start as it does when running on a server or container, you simply need to map the function event handler to your middleware. This means you'll likely need a new startup file. I recommend you have two in order to allow the option to run as both.
@@ -45,7 +81,7 @@ The following factors are to be considered in the move from services to function
 
 These make the proposed transitional architecture much simpler. I have written an article explaining the process here: [Porting Node Express K8 Services to Lambda with Serverless](https://medium.com/unitedeffects/porting-node-express-k8-service-to-lambda-with-serverless-a-few-extra-lessons-learned-a9dded3e6d11)
 
-## General Architecture
+## Physical Architecture
 
 ## Data Analytics
 
