@@ -1,4 +1,4 @@
-[Mail My Voice](https://mailmyvoice.com) is a postard activism platform designed and architected by [Borzou Motlagh](https://github.com/theBoEffect) with plans to come to market under his company [United Effects LLC](https://github.com/UnitedEffects). UI development and infrastructure management is in collaboration with his co-founders. Currently, Mail My Voice is in a QA state only with plans for a full production release within 4 months.
+[Mail My Voice](https://mailmyvoice.com) is a postard activism platform designed and architected by [Borzou Motlagh](https://github.com/theBoEffect) with plans to come to market under [United Effects LLC](https://github.com/UnitedEffects), of which he is a founder. UI development and infrastructure management is in collaboration with his co-founders. Currently, Mail My Voice is in a QA state only with plans for a full production release within 4 months.
 
 This overview will review the background of the product, market opportunities, and architecture/development solution implemented and planned. Applicable QA resources which will be referenced include the following services:
 
