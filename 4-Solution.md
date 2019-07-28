@@ -10,11 +10,11 @@ In general, the actual implementation is not explicitly defined and is left to t
 
 ###### _As this specific document is referencing work that has already been completed and is for demonstration purposes, a more prescriptive tone will be used._
 
-## System Ontology
+## Domain Ontology
 
-The ontology must account for the specific Business and Information architectures required by the system. This will inform but not define the eventual Data architecture of each service as well.
+The domain ontology must define a framework upon which the Business and Information architectures can be defined. It maps the domains necessary and draws potential boundaries. It is represented here as a mind map. This will inform but not define the eventual Data architecture of each service as well.
 
-
+![](https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/mmv-mind-map.png)
 
 ## Serverless
 
