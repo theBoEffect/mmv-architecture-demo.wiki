@@ -14,11 +14,23 @@ The market opportunity defined from these realizations was that of a Postcard Ac
 * The existing solution had created micro-services that referenced each other frequently, degrading performance and increasing risk of lost data from a failure
 * The kubernetes infrastructure was expensive
 * There wasn't a great way to gather data from the various services
+* Need to reach a larger audience with a new platform (mobile)
 
 ## Principles
 
+* Testable code and components
+* Decoupled and defined interfaces to facilitate async work streams
+* Good engineering practices
+* Fail fast and pivot as necessary
+
 ## Constraints
 
+* Must use existing MongoDB infrastructure for now
+* Must be able to operate between Google Cloud and AWS
+* Must be able to utilize pay-per-use managed services whenever possible
+
 ## Assumptions
+
+* It is assumed the business case for this project is valid - this sketch is not verifying the value opportunity presented
 
 [next](https://github.com/theBoEffect/mmv-architecture-demo/wiki/3-Quality)
