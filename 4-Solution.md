@@ -1,8 +1,22 @@
 # Approach
 
+This solution must account for:
+
+* The problems to be solved
+* The acceptance criteria
+* The quality strategy
+
+In general, the actual implementation is not explicitly defined and is left to the development team inheriting the project. Additionally, technology stacks are only explicitly recommended if/when there is a specific advantage that directly addresses the problems to be solved, criteria or quality strategy.
+
+###### _As this specific document is referencing work that has already been completed and is for demonstration purposes, a more prescriptive tone will be used._
+
 ## System Ontology
 
-## Serverless Approach
+The ontology must account for the specific Business and Information architectures required by the system. This will inform but not define the eventual Data architecture of each service as well.
+
+
+
+## Serverless
 
 ## General Architecture
 
