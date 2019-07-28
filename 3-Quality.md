@@ -26,7 +26,7 @@
 
 # Testing Strategy
 
-https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/QualityPyramid.png
+![](https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/QualityPyramid.png)
 
 # Performance
 
