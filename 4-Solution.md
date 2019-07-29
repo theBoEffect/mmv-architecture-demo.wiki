@@ -53,9 +53,8 @@ The API should be completed prior to coding using a standardized approach. OpenA
 
 It should be noted that there is an entire subsection of discussion here around versioning and breaking changes specific to an API. To keep things brief, this approach advocates that APIs have semantic versioning and never break within a single version. To whatever degree possible, the best approach is when an API can be treated as immutable in terms of its contract until a new version is released.
 
-Here is an example of an API specification in OpenAPI 3: [QA Env: Registry Service](https://registryqa.mailmyvoice.com/swagger/)
-
-Another benefit of the OpenAPI standard is that there are a great many options available to auto-generate documentation. Here is an example of the same service using ReDoc: [QA Env: Registry Generated Doc](https://registryqa.mailmyvoice.com/api/)
+* Here is an example of an API specification in OpenAPI 3: [QA Env: Registry Service](https://registryqa.mailmyvoice.com/swagger/)
+* Another benefit of the OpenAPI standard is that there are a great many options available to auto-generate documentation. Here is an example of the same service using ReDoc: [QA Env: Registry Generated Doc](https://registryqa.mailmyvoice.com/api/)
 
 ### Middleware + Router
 
