@@ -33,6 +33,8 @@ Lambda is a pay per request managed service. Given that this product has not hit
 
 ![](https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/WrappedService.png)
 
+> Note that an event publishing system has not been defined in the above. This would require a modification of this design which will be covered in the Data Analytics section.
+
 ### Gateway
 
 In this pattern, the gateway is simply a proxy that routes all traffic to the function where it will then be routed internally as necessary.
