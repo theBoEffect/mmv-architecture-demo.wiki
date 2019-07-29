@@ -16,6 +16,9 @@ The domain ontology must define a framework upon which the Business and Informat
 
 ![](https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/mmv-mind-map.png)
 
+>Note that Card Management is a larger domain than most. This data is heavily relational and by bringing it together in a single domain we avoid excessive service calls or distributed join scenarios.
+
+
 ## Docker to Functions
 
 To address the rising costs of the initial docker/kubernetes approach, this solution recommends a transition from docker to cloud functions, in this case Lambda. Usually, a specific implementation technology would not be explicitly defined; however, Lambda is the best choice and highly recommended as the following will illustrate.
@@ -25,6 +28,8 @@ The following factors are to be considered in the move from services to function
 * Much of the technology already has a service based starting point and reuse where possible would be a time saver - don't start from scratch if you can avoid it
 * Functions can be tricky to debug locally, it would be preferred if the new service architecture accounted for this problem
 * In the existing docker based solution, routing is internally managed through service middleware but the container orchestration layer maps DNS specific http requests to the service. Something similar will need to be defined.
+
+***********TODO - explain how this helps costs
 
 ![](https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/WrappedService.png)
 
