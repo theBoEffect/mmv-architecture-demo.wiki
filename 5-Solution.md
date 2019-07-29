@@ -265,13 +265,9 @@ Now lets dig a little deeper to understand how this flow works with a CQRS patte
 
 ### Step Three: Define Read Views
 
-
-
 ## User Interface
 
 ## Physical Architecture
-
-## Transition Strategy
 
 ## Limitations
 
