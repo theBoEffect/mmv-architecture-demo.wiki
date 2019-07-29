@@ -29,7 +29,7 @@ The following factors are to be considered in the move from services to function
 * Functions can be tricky to debug locally, it would be preferred if the new service architecture accounted for this problem
 * In the existing docker based solution, routing is internally managed through service middleware but the container orchestration layer maps DNS specific http requests to the service. Something similar will need to be defined.
 
-***********TODO - explain how this helps costs
+Lambda is a pay per request managed service. Given that this product has not hit a critical scale tipping point in terms of traffic, this model will dramatically reduce overall costs. At some point in the future, if the product load increases with deeper market penetration, it may become prudent to revert back to a docker based solution. This architecture supports both.
 
 ![](https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/WrappedService.png)
 
