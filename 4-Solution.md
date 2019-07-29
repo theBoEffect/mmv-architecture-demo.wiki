@@ -80,7 +80,7 @@ The point of this architecture is that the Controller, Business and Data Access 
     * Reduce the overall volume of work done and attempt to fit it into the serialized call. Remember that a functional system is only limited in its performance by your code's efficiency and your budget. If you need to scale out a task that you might otherwise do behind the scenes, you can simply reimagine it as a series of serialized calls that happen repeatedly until it is done.
 * Cold starts may impact your application. If your functions are not in a VPC, this will be a minimal issue. If they are, you will want to test your performance and code your Clients in such a way to ensure the user is not adversely effected if a call needs to be retried.
 
-### Technologies recommended:
+### Technologies Recommended:
 
 * Serverless.com
 * serverless-http function wrapper
