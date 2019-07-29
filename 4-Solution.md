@@ -82,8 +82,8 @@ The point of this architecture is that the Controller, Business and Data Access 
 
 ### Technologies Recommended:
 
-* Serverless.com
-* serverless-http function wrapper
+* [Serverless Framework](https://serverless.com)
+* [Serverless-http function wrapper](https://github.com/dougmoscrop/serverless-http)
 
 These make the proposed transitional architecture much simpler. I have written an article explaining the process here: [Porting Node Express K8 Services to Lambda with Serverless](https://medium.com/unitedeffects/porting-node-express-k8-service-to-lambda-with-serverless-a-few-extra-lessons-learned-a9dded3e6d11)
 
