@@ -24,6 +24,13 @@
 * As a user, I should be able to mark my catalog or any postcard private.
 * As a user, I should see a history of postcards sent and my receipts.
 
+In addition to the above criteria, the system should be able to provide real time data to answer the following questions:
+
+* How many people purchase any given saved postcard?
+* How many of a single postcard are sent from each US region?
+* Which representatives receive the most postcards in total?
+* Which representatives receive a given postcard and how many of that card did they receive?
+
 # Testing Strategy
 
 My approach to quality within a project composed of decoupled interfaces is similar to that of the standard quality pyramid with the addition of a distinct phase referencing mocked integrations. This is made possible because in general, I recommend a functional style approach to developing decoupled systems (something that can be achieved with dependency injection in traditional OO languages as well but with more overhead). Ultimately, the point of a functional programming approach is to create small testable functions that take a predictable structured input and then produce a single output. This allows the functions to then be strung together in various ways to achieve different outcomes depending on the similarities of the workflow in question. This also allows strung together units to be tested as fully integrated components as long as we know what the input should be, something we can mock. In many ways, this can be a time saver if we can predict enough of the general integrations because an explicit mocked integration test will implicitly test many of the functional units of your code.
