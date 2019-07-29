@@ -2,7 +2,7 @@
 
 Generally speaking, you would start by defining a domain model for each ontology domain specified. Domain models ultimately define interface contracts and if required can be used to define rigid canonical definitions. Domain models are not the same thing as data models, but a data model must support the domain defined. Data models are internal to the service and may contain additional properties that only a particular service needs or cares about. It is important that domain models and data models are decoupled, otherwise changes to 1 will necessitate changes to the other and complicate your versioning strategy.
 
-As it happens, the Database for this project is MongoDB, which was one of the constraints defined. Because MongoDB is a no-sql document oriented database, the data Models will look very similar to the Domain Models.
+As it happens, the database for this project is MongoDB, which was one of the constraints defined. Because MongoDB is a no-sql document oriented database, the data models will look very similar to the domain models.
 
 There may be a question of how relational queries will be handled with MongoDB, especially within the Card Management Domain. The answer is that the MongoDB Aggregation framework will be utilized. The aggregation framework allows MongoDB to perform data joins and project the results into JSON responses from the DB. It is an extremely powerful framework that allows relational operations to be carried out at the DB itself, much as it would be with a traditional SQL database. This avoids the need for runtime joins, which are costly and generally perform poorly at scale. If the MongoDB constraint did not exist, the Card Management Domain could benefit from a more traditional SQL style database such as PostgresSQL or MS-SQL. That being said, the Aggregation Framework should be able to handle these requirements. For an example of how the aggregation framework can be used, take a look a this open source Comments and Ratings service that utilizes it to map unique targets to user provided comments and ratings while also averaging and projecting those ratings all during runtime: [Comments and Ratings Service](https://github.com/UnitedEffects/UE-CommentsAndRatings)
 
@@ -217,6 +217,54 @@ Lets reiterate the specific data analysis requested:
 * How many of a single postcard are sent from each US region?
 * Which representatives receive the most postcards in total?
 * Which representatives receive a given postcard and how many of that card did they receive?
+
+This sketch will stay somewhat high-level regarding how to actually bring together cross-domain data to answer the questions listed; however, the strategy will allow any team implementing to accomplish the task. The first thing to realize is that we need data to flow beyond the confines of the domain boundaries. This can be accomplished in one of two ways:
+
+* Synchronous cross-domain orchestrated API calls from a "Backend For Frontend" ([BFF](https://samnewman.io/patterns/architectural/bff/))or other dedicated API
+* Asynchronous cross-domain events published, consumed and modeled into read-views with an API for access
+
+Most engineers will read these two options and immediately jump to the second as the correct path and for good reason, it will scale and create a definite path to a much better data aggregation and analytics system in the future. That being said, its always important to build for the project at hand and not over engineer any solution. The latter option has a much higher upfront cost of development than the former and this should be considered as part of an overall ROI discussions regarding the future of the product. In this case, we will assume that the data analysis requirements defined are just the beginning and plan for the larger more scaled out infrastructure.
+
+### Step One: Pick a Message Transport Technology
+
+There are many to choose from:
+
+* Kafka
+* AWS Kinesis
+* NATS
+* Rabbit MQ
+
+And many more. This solution will recommend Kafka or Kinesis because of the architect's familiarity but it is up to the implementing team to make the final decision. Ultimately, the following requirements must be adhered to as guidelines for the implementation:
+
+* I should have the option to publish with or without an acknowledgement depending on my needs
+* I should be able to create a connection for both publishing and consuming - requires that the technology have supported libraries
+* I should be able to monitor traffic, volume, and overall load
+* I should be able to inspect data if required
+* I should be able to moderate/manage topics/streams
+* It should guarantee at least once delivery
+* It should be end-to-end secure
+
+### Step Two: Modify Services to Publish
+
+We are going to be incorporating event consumption and publishing capabilities using a CQRS pattern. The CQRS pattern simply means that there are two seperate paths for reads and writes in the service. In this case, reads happen locally from mongo, but writes will require that the data be published. The high level modification looks like this:
+
+![](https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/WrappedService%2BEvents.png)
+
+Now lets dig a little deeper to understand how this flow works with a CQRS pattern. There are two approaches:
+
+* You can use a transaction approach that attempts to both write and publish while rolling back any changes in the event of any error. This can be accomplished using MongoDB version 4+ very easily but it is a more complex implementation. It does however provide a cleaner user experience by not surfacing as many potential eventual consistency issues where data might be published but not written right away.
+* You can use a pure CQRS pattern where the service responds with a 2xx as soon as the data is published and attempts but does not guarantee a write. The service then listens to its own events and attempts to heal the data if something went wrong.
+
+#### Pure CQRS
+
+![](https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/CQRS.png)
+
+#### Transactional
+
+![](https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/TransactionalCQRS.png)
+
+### Step Three: Define Read Views
+
 
 
 ## User Interface
