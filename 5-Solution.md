@@ -269,6 +269,16 @@ In both approaches, you'll notice we are only applying this pattern to the Creat
 
 ### Step Three: Define Read Views
 
+For the purposes of addressing the requirements above, a relatively simple architecture pattern can be utilized to move data between domains for relational joins and queries.
+
+![](https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/SimpleRealTimeAnalytics.png)
+
+It is possible that third party data could one day be a part of this platform. In those cases, we would need to have an architectural pattern that would allow for its transformation and inclusion.
+
+![](https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/ComplexRealTimeAnalytics.png)
+
+A state machine is a system that manages state across a number of otherwise asynchronous functions. It allows data to flow as it arrives, transforming and moving into a queryable fashion quickly. It also scales horizontally depending on load with a few caveats around how much data is absorbed into the state machine relative to how much data each internal function manages. AWS actually has a rather simple to use implementation of state machines available through its Lambda Step Function framework: [AWS State Machines](https://docs.aws.amazon.com/step-functions/latest/dg/tutorial-creating-lambda-state-machine.html).
+
 ## User Interface
 
 ## Physical Architecture
