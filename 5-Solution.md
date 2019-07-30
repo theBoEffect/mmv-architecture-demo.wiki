@@ -252,6 +252,8 @@ We are going to be incorporating event consumption and publishing capabilities u
 
 ![](https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/WrappedService%2BEvents.png)
 
+One thing to point out is that the event consumer for this service is a separate function. This is necessary because as a Lambda function, the simplest way to trigger and ensure we utilize our business and data access layers is through a Gateway request. Something will need to either be triggered as a function or exist as a service that can consume events in real time. Which option you choose will ultimately come down to the Event layer technology. For the moment, lets assume events can directly trigger a consuming function. It is possible to build this into the service as well, but that adds a level of complexity that may not be required.
+
 Now lets dig a little deeper to understand how this flow works with a [CQRS](https://martinfowler.com/bliki/CQRS.html) pattern. There are two approaches:
 
 * You can use a transaction approach that attempts to both write and publish while rolling back any changes in the event of any error. This can be accomplished using MongoDB version 4+ very easily but it is a more complex implementation. It does however provide a cleaner user experience by not surfacing as many potential eventual consistency issues where data might be published but not written right away.
