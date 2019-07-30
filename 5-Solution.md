@@ -283,6 +283,12 @@ A state machine is a system that manages state across a number of otherwise asyn
 
 ## Physical Architecture
 
+### Current MVP Design
 
+![](https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/MMV-MVP.png)
+
+### Next V2
+
+![](https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/MMV-V2.png)
 
 [next](https://github.com/theBoEffect/mmv-architecture-demo/wiki/6-Effort)
