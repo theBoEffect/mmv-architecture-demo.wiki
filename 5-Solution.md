@@ -252,10 +252,12 @@ We are going to be incorporating event consumption and publishing capabilities u
 
 ![](https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/WrappedService%2BEvents.png)
 
-Now lets dig a little deeper to understand how this flow works with a CQRS pattern. There are two approaches:
+Now lets dig a little deeper to understand how this flow works with a [CQRS](https://martinfowler.com/bliki/CQRS.html) pattern. There are two approaches:
 
 * You can use a transaction approach that attempts to both write and publish while rolling back any changes in the event of any error. This can be accomplished using MongoDB version 4+ very easily but it is a more complex implementation. It does however provide a cleaner user experience by not surfacing as many potential eventual consistency issues where data might be published but not written right away.
 * You can use a pure CQRS pattern where the service responds with a 2xx as soon as the data is published and attempts but does not guarantee a write. The service then listens to its own events and attempts to heal the data if something went wrong.
+
+In both approaches, you'll notice we are only applying this pattern to the Creates and Updates of the system in order to ensure data is published as events. Reads are directly from the Mongo Database. This is the essence of the CQRS pattern, where reads are a distinctly different path than writes. The result of course is that its possible for your read database to be out of sync from your published data (see the [CAP theorem](https://mwhittaker.github.io/blog/an_illustrated_proof_of_the_cap_theorem/) to understand why this is a limitation). We depend on the idea of eventual consistency to resolve the problem, which means that we create a mechanism for data to flow and eventually be correct.
 
 #### Pure CQRS
 
