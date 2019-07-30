@@ -50,9 +50,9 @@ Total Effort: 9 weeks of man hours with opportunities for concurrent work
 
 # MVP Working Demo
 
->Since this project exists, I wanted to share how these domains were implemented. The following are URLs to the various domain APIs. A live demonstration of the Mobile UI will be part of the overview of this documentation. Once this product is released to market, this section will be updated link to the actual application.
+>Since this project exists, I wanted to share how these domains were implemented. The following are URLs to the various domain APIs, each an interface to a service wrapped as a Lambda function in AWS. A live demonstration of the Mobile UI will be part of the overview of this documentation. Once this product is released to market, this section will be updated link to the actual application.
 
-* [Card Management](https://postcardsqa.mailmyvoice.com)
+* [Card Management](https://postcardqa.mailmyvoice.com)
 * [Card Fulfillment](https://mailerqa.mailmyvoice.com)
 * [Registry](https://registryqa.mailmyvoice.com)
 * [Elected Representative Lookup](https://civicqa.mailmyvoice.com)
