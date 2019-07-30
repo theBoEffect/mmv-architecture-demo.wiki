@@ -279,12 +279,8 @@ It is possible that third party data could one day be a part of this platform. I
 
 A state machine is a system that manages state across a number of otherwise asynchronous functions. It allows data to flow as it arrives, transforming and moving into a queryable fashion quickly. It also scales horizontally depending on load with a few caveats around how much data is absorbed into the state machine relative to how much data each internal function manages. AWS actually has a rather simple to use implementation of state machines available through its Lambda Step Function framework: [AWS State Machines](https://docs.aws.amazon.com/step-functions/latest/dg/tutorial-creating-lambda-state-machine.html).
 
-## User Interface
-
 ## Physical Architecture
 
-## Limitations
 
-## Alternatives
 
 [next](https://github.com/theBoEffect/mmv-architecture-demo/wiki/6-Effort)
