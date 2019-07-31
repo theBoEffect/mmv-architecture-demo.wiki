@@ -96,7 +96,7 @@ It is expected that the overall workload possible is only limited by the functio
 
 As there is no baseline to speak of, the data volume will need to be measured during the pilot release and extrapolated. The primary data itself is text based which will scale nicely with the existing MongoDB instance. A larger concern is the requirements around image management. Lets assume that in the first year of operations there are 5000 users who sign up for the service and each user uploads 5 images on average at 100mb each. The solution should ultimately scale for approximately 2.5 terabytes of data.
 
-The image requirements can be managed by using an S3 based solution to start and ultimately utilizing an archive sysemt such as AWS Glacier as data becomes stale.
+The image requirements can be managed by using an S3 based solution to start and ultimately utilizing an archive system such as AWS Glacier as data becomes stale.
 
 # Security
 
