@@ -43,7 +43,7 @@ Unit level testing of the code requires that the code itself be structures in a 
 
 ## Mocked Integration Testing
 
-Mocked Integration Testing allows a service to be tested against potential external inputs while still isolated as part of a CI/CD build pipeline. Types of mocked interfaces could include http requests, external authentications, database connections, and other dependencies. The service should be designed as a stateless ephemoral unit that can have these interactions mocked and reliably test the outcomes even before deployment. This is true of the decoupled user interface as well, which is entirely dependent on external interfaces for its operation.
+Mocked Integration Testing allows a service to be tested against potential external inputs while still isolated as part of a CI/CD build pipeline. Types of mocked interfaces could include http requests, external authentications, database connections, and other dependencies. The service should be designed as a stateless ephemeral unit that can have these interactions mocked and reliably test the outcomes even before deployment. This is true of the decoupled user interface as well, which is entirely dependent on external interfaces for its operation.
 
 ## Integration Testing
 
