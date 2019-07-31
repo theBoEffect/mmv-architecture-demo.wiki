@@ -47,7 +47,7 @@ Mocked Integration Testing allows a service to be tested against potential exter
 
 ## Integration Testing
 
-Once deployed, a series of general integration tests should be executed to validate functionality. Integration tests ultimately validate that the contracts implemented have not changed. That said, if you are waiting for this integration step to validate the expected interface contracts implemented in code, you have probably waited too long. There are 2 ways to ensure that this simply a validation step and mitigate the potential risk of delay:
+Once deployed, a series of general integration tests should be executed to validate expected functionality. Integration tests ultimately check that the contracts implemented have not changed. That said, if you are waiting for this integration step to confirm the expected interface contracts implemented in code, you have probably waited too long. There are 2 ways to ensure that this simply a validation step and mitigate the potential risk of delay:
 
 1. Use a contract testing framework that validates consumer contracts through a shared pool of contract tests defined by both the contract producer and consumer. PACT is a common testing framework for this type of quality control. Pros: This will catch contract issues quickly. Cons: It does not address the underlying issue that contracts are drifitng, if indeed they are drifting. It simply surfaces the fact.
 2. Define a registry of your interfaces that reference a canonical registry of entities within your domain ontology. Force all inputs to your service to map to the interface specification. Two example approaches to defining this kind of canonical ontology are JSON-Schema or Google RPC with Protobufs. For REST APIs it is recommended to use JSON-schema and build the APIs for reference using OpenAPI (Swagger). This approach allows the API to also be documented and made easily available for reference even before the coding is complete.
@@ -81,6 +81,7 @@ At a service level, the below solution recommends a serverless function based ap
 * Cold start - this may not be an issue depending on whether or not the functions operates within a VPC.
 * Endurance - how well does a consistent load perform
 * Failure - What is the limit of this infrastructure, at what point do we fail
+* Cross cloud communication - As the solution section will explain, some of our system will be in AWS and some in Google Cloud. We need to ensure there isn't a significant performance issue with this approach.
 
 All of the above are measured relative to the following baseline requirements.
 

@@ -16,7 +16,7 @@ The domain ontology must define a framework upon which the Business and Informat
 
 ![](https://github.com/theBoEffect/mmv-architecture-demo/blob/master/images/mmv-mind-map.png)
 
->Note that Card Management is a larger domain than most. This data is heavily relational and by bringing it together in a single domain we avoid excessive service calls or distributed join scenarios.
+>Note that Card Management is a larger domain than most. This data is heavily relational and by bringing it together in a single domain we avoid excessive service calls or distributed join scenarios. This actually solves one of the problems to solve listed. In the previous iteration of the product, these were separate services.
 
 
 ## Docker to Functions
@@ -79,6 +79,8 @@ The point of this architecture is that the Controller, Business and Data Access 
     * Carve out the async functionality into its own function and trigger it using a state machine within AWS to manage the task and record the results. This approach is highly effective for data manipulation.
     * Reduce the overall volume of work done and attempt to fit it into the serialized call. Remember that a functional system is only limited in its performance by your code's efficiency and your budget. If you need to scale out a task that you might otherwise do behind the scenes, you can simply reimagine it as a series of serialized calls that happen repeatedly until it is done.
 * Cold starts may impact your application. If your functions are not in a VPC, this will be a minimal issue. If they are, you will want to test your performance and code your Clients in such a way to ensure the user is not adversely effected if a call needs to be retried.
+
+Another thing to keep in mind is that in a move to Lambda, an AWS solution, we still have to contend with our database existing inside Google Cloud. This is a simple network configuration to allow AWS Lambda functions access MongoDB. In the future, the database should migrate to AWS as well, but this is not expected to be an significant performance hit in the short term. _An assertion that should be tested and validated._
 
 ### Technologies Recommended:
 
