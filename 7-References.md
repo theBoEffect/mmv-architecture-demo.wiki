@@ -9,5 +9,6 @@
 * [Ionic Framework](https://ionicframework.com/)
 * [Serverless Framework](https://serverless.com)
 
+# Questions
 
-[Questions?](https://theboeffect.com)
+[theBoEffect.com](https://theboeffect.com) | [Email](mailto:borzou@theboeffect.com) | [Twitter](https://twitter.com/theboeffect)
