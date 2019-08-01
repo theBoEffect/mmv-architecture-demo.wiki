@@ -169,7 +169,7 @@ const savedCard = new mongoose.Schema({
     },
     front: String,
     back: String,
-    merge_variables: Object,
+    mergeVariables: Object,
     allowCustomTo: {
         type: Boolean,
         default: false
@@ -178,11 +178,11 @@ const savedCard = new mongoose.Schema({
         type: Boolean,
         default: false
     },
-    to_id_override: {
+    toIdOverride: {
         type: String,
         required: false
     },
-    to_name_override: {
+    toNameOverride: {
         type: String,
         required: false
     }
