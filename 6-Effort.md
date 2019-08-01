@@ -31,7 +31,7 @@ Total Effort: 16 weeks of man hours with opportunities for concurrent work
 
 ## MMV V2
 
-Total Effort: 9 weeks of man hours with opportunities for concurrent work
+Total Effort: 16 weeks of man hours with opportunities for concurrent work
 
 * Service Eventing - Estimated Duration: 6 weeks
     * (3w) Select an Eventing Technology and implement
