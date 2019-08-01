@@ -203,7 +203,7 @@ savedCard.index({
     labels: 'text',
     tone: 'text',
     message: 'text',
-    to_name_override: 'text'
+    toNameOverride: 'text'
 });
 
 export default mongoose.model('Postcards', savedCard);
